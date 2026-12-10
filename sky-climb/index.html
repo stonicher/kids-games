@@ -438,5 +438,17 @@ boot({});
 ['touchstart','touchmove'].forEach(function(t){document.addEventListener(t,function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})});
 document.addEventListener('dblclick',s,{passive:false});})();
 </script>
+<script>
+(function(){var APP_V='2026-12-10-1',busy=false;
+function check(){if(busy||!window.fetch)return;busy=true;
+fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=false;
+if(!j||!j.v||j.v===APP_V)return;
+var k='kg-upd-'+j.v,t=0;try{t=+sessionStorage.getItem(k)||0;sessionStorage.setItem(k,Date.now())}catch(e){}
+if(Date.now()-t<120000)return;
+location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(function(){busy=false});}
+check();
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+window.addEventListener('pageshow',function(e){if(e.persisted)check()});})();
+</script>
 </body>
 </html>
