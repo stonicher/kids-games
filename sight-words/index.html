@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <title>Sight Words</title>
 <style>
-html,body{touch-action:manipulation}
+html,body,*{touch-action:manipulation}
 /* VOICE a calm, happy reading game for a 2nd grader; praise warm, misses gentle
    IDEA a frog pond seen from above: Pip the frog hops one lily pad per word, a flower blooms on each pad read right
    PICTURE a full-width pond band with pads, reeds and ripples; dragonflies carry words across it in Catch
@@ -606,7 +606,7 @@ renderTop();renderPads();
 <script>
 (function(){var s=function(e){e.preventDefault()};
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,s,{passive:false})});
-document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+['touchstart','touchmove'].forEach(function(t){document.addEventListener(t,function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})});
 document.addEventListener('dblclick',s,{passive:false});})();
 </script>
 </body>

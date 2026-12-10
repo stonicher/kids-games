@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <title>Sky Climb</title>
 <style>
-html,body{touch-action:manipulation}
+html,body,*{touch-action:manipulation}
 /* VOICE occasion: a bright kids' game, cheerful and calm, never harsh
    IDEA a hot-air balloon ride: every right answer lifts the balloon toward the finish flag
    PICTURE the sky with the balloon climbing, beside a big question card with four fat answer buttons
@@ -435,7 +435,7 @@ boot({});
 <script>
 (function(){var s=function(e){e.preventDefault()};
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,s,{passive:false})});
-document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+['touchstart','touchmove'].forEach(function(t){document.addEventListener(t,function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})});
 document.addEventListener('dblclick',s,{passive:false});})();
 </script>
 </body>
