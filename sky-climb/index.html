@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <title>Sky Climb</title>
 <style>
+html,body{touch-action:manipulation}
 /* VOICE occasion: a bright kids' game, cheerful and calm, never harsh
    IDEA a hot-air balloon ride: every right answer lifts the balloon toward the finish flag
    PICTURE the sky with the balloon climbing, beside a big question card with four fat answer buttons
@@ -430,6 +431,12 @@ document.addEventListener('touchstart',()=>{},{passive:true});
 const boot=d=>{if(d&&d.v===2&&d.lvl){P.lvl=d.lvl;P.mode=d.mode||P.mode;P.sound=d.sound!==false}if(!(P.lvl>=1&&P.lvl<=LV.length))P.lvl=1;if(P.mode!=='timer')P.mode='relax';startRound();const c=document.querySelector('.chip[aria-pressed=true]');if(c)c.scrollIntoView({block:'nearest',inline:'nearest'})};
 boot({});
 }
+</script>
+<script>
+(function(){var s=function(e){e.preventDefault()};
+['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,s,{passive:false})});
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',s,{passive:false});})();
 </script>
 </body>
 </html>

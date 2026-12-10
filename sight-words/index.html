@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <title>Sight Words</title>
 <style>
+html,body{touch-action:manipulation}
 /* VOICE a calm, happy reading game for a 2nd grader; praise warm, misses gentle
    IDEA a frog pond seen from above: Pip the frog hops one lily pad per word, a flower blooms on each pad read right
    PICTURE a full-width pond band with pads, reeds and ripples; dragonflies carry words across it in Catch
@@ -601,6 +602,12 @@ document.addEventListener('touchstart',()=>{},{passive:true});
 
 renderTop();renderPads();
 }
+</script>
+<script>
+(function(){var s=function(e){e.preventDefault()};
+['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,s,{passive:false})});
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',s,{passive:false});})();
 </script>
 </body>
 </html>
