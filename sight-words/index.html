@@ -610,7 +610,7 @@ renderTop();renderPads();
 document.addEventListener('dblclick',s,{passive:false});})();
 </script>
 <script>
-(function(){var APP_V='2026-12-10-2',busy=false;
+(function(){var APP_V='2026-12-10-3',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;
 fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=false;
 if(!j||!j.v||j.v===APP_V)return;

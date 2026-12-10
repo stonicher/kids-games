@@ -115,6 +115,37 @@ h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:700;line-height:1.05;lett
 @media(min-width:721px) and (max-height:860px){.play{min-height:0}.sky{min-height:300px}.ch button{min-height:72px}.card{gap:10px}}
 @media(max-width:720px){.play{grid-template-columns:minmax(0,1fr);min-height:0}.sky{min-height:190px;height:30svh}.bal{width:70px}.ch button{min-height:72px}}
 @media(prefers-reduced-motion:reduce){.fw-r,.fw-p{display:none}.bal svg,.spark{animation:none}.bal{transition:none}.spark{display:none}}
+
+.xm{display:none}
+:root.xmas .xm{display:inline}
+:root.xmas div.xm{display:block}
+:root.xmas .cls{display:none}
+:root.xmas{--sky1:#0b1640;--sky2:#41539f;--sun:#f7f3d9;--starop:1;--hill1:#f4f8ff;--hill2:#dbe6f6;--cloud:#7f93c9;--bar:#b3192e}
+:root.xmas .stp{fill:#fff}
+:root.xmas .stp2{fill:#1f9d55}
+.card{position:relative}
+.holly{position:absolute;top:-14px;right:-10px;width:70px;pointer-events:none}
+.garland{position:relative;height:18px;margin:0 calc(-1 * max(3vw,16px));overflow:hidden}
+.garland::before{content:'';position:absolute;left:0;right:0;top:3px;border-top:2px solid #13461f}
+.garland i{position:absolute;top:3px;width:8px;height:12px;border-radius:50% 50% 45% 45%;animation:tw 1.3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.bulb{animation:tw 1.1s ease-in-out infinite alternate}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;will-change:transform;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),calc(var(--skyh,640px) + 24px),0)}}
+.santa{position:absolute;left:0;width:clamp(150px,46%,240px);pointer-events:none;z-index:2;will-change:transform;animation:fly var(--dur,8s) linear forwards}
+.santa.back{animation-name:flyb}
+@keyframes fly{from{transform:translateX(-105%)}to{transform:translateX(var(--to))}}
+@keyframes flyb{from{transform:translateX(var(--to)) scaleX(-1)}to{transform:translateX(-105%) scaleX(-1)}}
+.santa svg{display:block;width:100%;height:auto;animation:sbob .55s ease-in-out infinite alternate}
+@keyframes sbob{to{transform:translateY(-6px) rotate(-2deg)}}
+.leg{animation:gal .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top}
+@keyframes gal{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.sball{position:fixed;z-index:60;pointer-events:none;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 35%,#dfeaf7 70%,#b9cbe3);box-shadow:0 4px 10px rgba(0,0,0,.25);animation:sin .28s ease-in forwards}
+@keyframes sin{from{transform:scale(.12) translateY(-60px);opacity:.7}to{transform:scale(1);opacity:1}}
+.splat{position:fixed;z-index:60;pointer-events:none;width:170px;margin:-70px 0 0 -85px;animation:splat 2.4s ease-out forwards}
+@keyframes splat{0%{transform:scale(.6)}8%{transform:scale(1.08)}14%{transform:scale(1)}65%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(22px)}}
+@media(prefers-reduced-motion:reduce){.snow,.santa,.sball,.splat{display:none!important}.garland i,.bulb{animation:none}}
 </style>
 </head>
 <body>
@@ -136,7 +167,9 @@ h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:700;line-height:1.05;lett
     <button class="ghost" id="snd" aria-pressed="true">Sound on</button>
     <button class="ghost" id="mus" aria-pressed="true">Music on</button>
     <button class="ghost" id="tune" aria-haspopup="dialog">Song: Sunny Sky ▾</button>
+    <button class="ghost" id="thm">Theme: Christmas</button>
   </div>
+  <div class="garland xm" id="garland" aria-hidden="true"></div>
 </header>
 
 <main class="play">
@@ -158,7 +191,15 @@ h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:700;line-height:1.05;lett
       <path d="M0 520 Q90 470 180 505 T400 490 V600 H0Z" fill="var(--hill1)"/>
       <path d="M0 520 Q90 470 180 505" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
       <path d="M0 560 Q120 515 240 548 T400 540 V600 H0Z" fill="var(--hill2)"/>
-      <use href="#tr" x="60" y="525"/><use href="#tr" x="330" y="515"/><use href="#tr" x="355" y="522"/><use href="#tr" x="250" y="540"/>
+      <g class="cls"><use href="#tr" x="60" y="525"/><use href="#tr" x="330" y="515"/><use href="#tr" x="355" y="522"/><use href="#tr" x="250" y="540"/></g>
+      <g class="xm">
+        <circle cx="318" cy="128" r="6" fill="#e4dfbf"/><circle cx="342" cy="112" r="4" fill="#e4dfbf"/><circle cx="334" cy="135" r="3" fill="#e4dfbf"/>
+        <defs><g id="hs"><rect x="-20" y="-26" width="40" height="26" fill="#7a3f2a"/><polygon points="-25,-24 0,-44 25,-24" fill="#5c2e1f"/><path d="M-26 -23 L0 -45 26 -23 L22 -21 0 -39 -22 -21Z" fill="#fff"/><rect x="10" y="-44" width="7" height="12" fill="#6b3524"/><rect x="9" y="-46" width="9" height="4" rx="2" fill="#fff"/><rect x="-14" y="-20" width="9" height="9" fill="#ffd86b"/><rect x="5" y="-20" width="9" height="9" fill="#ffd86b"/><rect x="-3" y="-13" width="7" height="13" fill="#3d1d12"/><circle class="bulb" cx="-18" cy="-23" r="1.8" fill="#ff4d6d"/><circle class="bulb" cx="-9" cy="-31" r="1.8" fill="#ffd23f" style="animation-delay:-.4s"/><circle class="bulb" cx="0" cy="-38" r="1.8" fill="#3ddc97" style="animation-delay:-.8s"/><circle class="bulb" cx="9" cy="-31" r="1.8" fill="#4cc9f0" style="animation-delay:-.2s"/><circle class="bulb" cx="18" cy="-23" r="1.8" fill="#ff4d6d" style="animation-delay:-.6s"/></g></defs>
+        <g transform="translate(150 566)"><use href="#hs"/></g><g transform="translate(290 572) scale(.85)"><use href="#hs"/></g>
+        <defs><g id="pn"><rect x="-3" y="-7" width="6" height="8" fill="#5a3a1f"/><polygon points="0,-48 -13,-27 13,-27" fill="#1e6b3c"/><polygon points="0,-38 -17,-15 17,-15" fill="#1c6338"/><polygon points="0,-26 -20,-3 20,-3" fill="#185731"/><polygon points="0,-48 -5,-40 5,-40" fill="#fff"/><path d="M-13 -27 Q0 -31 13 -27 M-17 -15 Q0 -20 17 -15 M-20 -3 Q0 -8 20 -3" stroke="#fff" stroke-width="2.6" fill="none"/></g></defs>
+        <use href="#pn" x="330" y="515"/><use href="#pn" x="358" y="524"/><use href="#pn" x="228" y="548"/>
+        <g transform="translate(52 522) scale(1.9)"><use href="#pn"/><circle cx="-7" cy="-19" r="2.3" fill="#e63946"/><circle cx="6" cy="-29" r="2.1" fill="#ffd23f"/><circle cx="10" cy="-9" r="2.3" fill="#4cc9f0"/><circle cx="-12" cy="-7" r="2.3" fill="#ffd23f"/><circle cx="1" cy="-16" r="2.1" fill="#b388ff"/><circle cx="-3" cy="-33" r="1.9" fill="#e63946"/><circle class="bulb" cx="-14" cy="-12" r="1.3" fill="#fff"/><circle class="bulb" cx="13" cy="-20" r="1.3" fill="#fff" style="animation-delay:-.5s"/><circle class="bulb" cx="-6" cy="-27" r="1.3" fill="#fff" style="animation-delay:-.9s"/><use href="#sm" x="0" y="-50" transform="scale(1)" fill="#ffd23f" stroke="#e89a00" stroke-width=".6"/></g>
+      </g>
     </svg>
     <div class="line"></div>
     <div class="flag" id="flag">Finish</div>
@@ -168,26 +209,28 @@ h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:700;line-height:1.05;lett
         <ellipse cx="60" cy="166" rx="18" ry="3" fill="#000" opacity=".12"/>
         <g clip-path="url(#env)">
           <rect width="120" height="130" fill="#ef3b36"/>
-          <ellipse cx="60" cy="64" rx="16" ry="70" fill="#ffc83d"/>
-          <ellipse cx="16" cy="64" rx="10" ry="70" fill="#ffc83d"/>
-          <ellipse cx="104" cy="64" rx="10" ry="70" fill="#ffc83d"/>
+          <ellipse class="stp2" cx="60" cy="64" rx="16" ry="70" fill="#ffc83d"/>
+          <ellipse class="stp" cx="16" cy="64" rx="10" ry="70" fill="#ffc83d"/>
+          <ellipse class="stp" cx="104" cy="64" rx="10" ry="70" fill="#ffc83d"/>
           <path d="M60 0H120V130H60C84 100 90 40 60 0Z" fill="#7a1010" opacity=".2"/>
           <ellipse cx="38" cy="34" rx="10" ry="18" fill="#fff" opacity=".4" transform="rotate(-20 38 34)"/>
         </g>
+        <g class="xm"><path d="M12 66 Q60 96 108 66" stroke="#1d4d2b" stroke-width="1.6" fill="none"/><circle class="bulb" cx="22" cy="74" r="3" fill="#ffd23f"/><circle class="bulb" cx="36" cy="81" r="3" fill="#3ddc97" style="animation-delay:-.3s"/><circle class="bulb" cx="51" cy="84" r="3" fill="#4cc9f0" style="animation-delay:-.7s"/><circle class="bulb" cx="67" cy="84" r="3" fill="#ffd23f" style="animation-delay:-.5s"/><circle class="bulb" cx="83" cy="81" r="3" fill="#3ddc97" style="animation-delay:-.9s"/><circle class="bulb" cx="98" cy="74" r="3" fill="#4cc9f0" style="animation-delay:-.1s"/></g>
         <rect x="50" y="118" width="20" height="6" rx="2" fill="#b3261e"/>
         <path d="M52 124L47 141M68 124L73 141" stroke="#6b4423" stroke-width="2"/>
         <circle cx="60" cy="136" r="8" fill="#f2c08f"/>
-        <path d="M52 134Q60 124 68 134" fill="#5b3a1e"/>
+        <path d="M52 134Q60 124 68 134" fill="#5b3a1e"/><g class="xm"><path d="M51 133 Q53 121 64 119 Q73 118 77 126 L70 132 Z" fill="#d7263d"/><rect x="50" y="130.5" width="20" height="4" rx="2" fill="#fff"/><circle cx="77" cy="126" r="3" fill="#fff"/></g>
         <circle cx="57" cy="137" r="1.3" fill="#222"/><circle cx="63" cy="137" r="1.3" fill="#222"/>
         <path d="M57 140Q60 142 63 140" stroke="#222" stroke-width="1" fill="none"/>
         <rect x="44" y="140" width="32" height="22" rx="4" fill="#b8742f"/>
         <path d="M44 147H76M44 154H76M52 140V162M60 140V162M68 140V162" stroke="#8a5320" stroke-width="1.4"/>
-        <rect x="44" y="140" width="32" height="4" rx="2" fill="#d99a52"/>
+        <rect x="44" y="140" width="32" height="4" rx="2" fill="#d99a52"/><g class="xm"><circle cx="60" cy="152" r="5.5" fill="none" stroke="#1f8a4c" stroke-width="3.2"/><circle cx="56.5" cy="149" r="1.2" fill="#e63946"/><circle cx="63.8" cy="150.5" r="1.2" fill="#e63946"/><path d="M57.5 157.5l2.5-2 2.5 2-2.5 1.6z" fill="#e63946"/></g>
       </svg>
     </div>
   </section>
 
   <section class="card" aria-live="polite">
+    <svg class="holly xm" viewBox="0 0 80 50" aria-hidden="true"><path d="M40 26 C30 12 18 20 8 10 C12 22 4 26 10 34 C18 30 28 38 40 26Z" fill="#1f8a4c"/><path d="M40 26 C50 12 62 20 72 10 C68 22 76 26 70 34 C62 30 52 38 40 26Z" fill="#17703c"/><circle cx="36" cy="30" r="6" fill="#e63946"/><circle cx="46" cy="31" r="6" fill="#d7263d"/><circle cx="41" cy="22" r="6" fill="#ef4f5f"/><circle cx="39" cy="20" r="1.8" fill="#fff" opacity=".7"/></svg>
     <div class="prog" id="prog"></div>
     <p class="lab" id="lab">Level</p>
     <p class="q" id="q">3 + 4 = ?</p>
@@ -249,7 +292,7 @@ const KEY='sky-climb-v1';
 let store={best:{},total:0,prefs:{lvl:6,mode:'relax',sound:true,music:true}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')store=Object.assign(store,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
-let P=store.prefs;if(P.music===undefined)P.music=true;if(!(P.tune>=0&&P.tune<14))P.tune=0;
+let P=store.prefs;if(P.music===undefined)P.music=true;if(!P.theme){P.theme='xmas';P.tune=14}if(!(P.tune>=0&&P.tune<18))P.tune=0;
 let R=null,timerId=null,nextId=null,actx=null;
 
 const ctx=()=>{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx};
@@ -267,14 +310,18 @@ const TUNES=[
  {name:'Dino Stomp',d:'Big slow stomping beat',bpm:92,mt:'triangle',parts:[[1,1],[.5,.5]],mv:.09,len:1.4,bp:'r..rr...',bv:.14,blen:1.5,dr:'k..kk.s.',dv:1,mel:[64,0,0,67,64,0,0,0,69,0,0,67,64,0,62,0,64,0,0,67,71,0,69,0,67,0,64,0,0,0,0,0,76,0,74,71,69,0,71,0,74,0,71,69,67,0,64,0,62,0,64,0,67,0,69,0,64,0,0,0,52,0,0,0],bass:[40,40,36,38,40,36,38,40]},
  {name:'Neon Highway',d:'80s synthwave night drive',bpm:108,mt:'sawtooth',parts:[[1,.7,-6],[1,.7,6]],filt:['lowpass',2200,2],att:.01,mv:.045,len:1.6,bt:'sawtooth',bv:.04,blen:.9,bp:'rorororo',dr:'k.h.S.h.',dv:.8,mel:[76,0,0,74,76,0,79,0,77,0,76,0,72,0,0,0,72,0,0,74,76,0,79,0,79,0,81,0,79,0,74,0,76,0,0,74,76,0,81,0,84,0,83,0,81,0,77,0,76,0,74,0,72,0,74,0,76,0,0,0,0,0,0,0],bass:[45,41,48,43,45,41,48,43]},
  {name:'Mall Arcade',d:'Bright 80s synth pop',bpm:124,mt:'square',parts:[[1,1],[2,.3]],filt:['lowpass',3000,1],mv:.03,len:1,bt:'square',bv:.03,blen:.8,bp:'r.oor.o.',dr:'k.hSk.hS',dv:.7,mel:[79,79,0,76,79,0,84,0,83,0,79,0,74,0,0,0,76,76,0,72,76,0,81,0,79,0,77,76,77,0,0,0,79,79,0,76,79,0,84,0,86,0,84,0,83,0,79,0,81,0,79,0,77,0,76,74,72,0,0,0,0,0,0,0],bass:[48,43,45,41,48,43,41,43]},
- {name:'Big Hair Ballad',d:'80s power ballad, huge drums',bpm:76,mt:'sawtooth',parts:[[1,.7,-8],[1,.7,8]],filt:['lowpass',1600,1],vib:4,att:.05,mv:.05,len:2.4,bt:'triangle',bv:.12,blen:3.8,bp:'r...r...',dr:'k...S...',dv:1,mel:[74,0,0,0,76,0,78,0,78,0,76,0,74,0,71,0,71,0,74,0,79,0,78,0,76,0,0,0,0,0,0,0,81,0,0,0,79,0,78,0,78,0,76,0,74,0,78,0,79,0,78,0,76,0,73,0,74,0,0,0,0,0,0,0],bass:[50,47,43,45,50,47,43,45]}
+ {name:'Big Hair Ballad',d:'80s power ballad, huge drums',bpm:76,mt:'sawtooth',parts:[[1,.7,-8],[1,.7,8]],filt:['lowpass',1600,1],vib:4,att:.05,mv:.05,len:2.4,bt:'triangle',bv:.12,blen:3.8,bp:'r...r...',dr:'k...S...',dv:1,mel:[74,0,0,0,76,0,78,0,78,0,76,0,74,0,71,0,71,0,74,0,79,0,78,0,76,0,0,0,0,0,0,0,81,0,0,0,79,0,78,0,78,0,76,0,74,0,78,0,79,0,78,0,76,0,73,0,74,0,0,0,0,0,0,0],bass:[50,47,43,45,50,47,43,45]},
+ {name:'Jingle Bells',d:'Sleigh bells and all',bpm:126,mt:'triangle',parts:[[1,1],[2,.25]],mv:.07,len:1.5,bt:'triangle',bv:.1,bp:'r.f.r.f.',dr:'kjsjkjsj',dv:.55,mel:[76,0,76,0,76,0,0,0,76,0,76,0,76,0,0,0,76,0,79,0,72,0,0,74,76,0,0,0,0,0,0,0,77,0,77,0,77,0,0,77,77,0,76,0,76,0,76,76,79,0,79,0,77,0,74,0,72,0,0,0,0,0,0,0],bass:[48,48,48,48,53,48,55,48]},
+ {name:'Deck the Halls',d:'Fa la la la la',bpm:112,mt:'square',parts:[[1,.6],[1,.5,7]],filt:['lowpass',1800,1],mv:.045,len:1.6,bt:'triangle',bv:.11,dr:'k.h.s.hj',dv:.5,mel:[79,0,0,77,76,0,74,0,72,0,74,0,76,0,72,0,74,76,77,74,76,0,0,74,72,0,71,0,72,0,0,0,79,0,0,77,76,0,74,0,72,0,74,0,76,0,72,0,74,76,77,74,76,0,0,74,72,0,71,0,72,0,0,0],bass:[48,48,55,48,48,48,55,48]},
+ {name:'We Wish You a Merry Christmas',d:'Bouncy carol',bpm:138,mt:'sine',parts:[[1,1],[2,.3],[3,.12]],att:.005,mv:.08,len:1.5,bt:'sine',bv:.07,bp:'r...r...',dr:'j..j..j.',dv:.4,mel:[67,0,72,0,72,74,72,71,69,0,69,0,69,0,74,0,74,76,74,72,71,0,67,0,67,0,76,0,76,77,76,74,72,0,69,0,67,67,69,0,74,0,71,0,72,0,0,0,0,0,67,0,72,0,72,0,72,0,71,0,0,0,71,0],bass:[48,53,50,55,52,53,55,48]},
+ {name:'Snowy Rooftops',d:'Original twinkly winter song',bpm:84,mt:'sine',parts:[[1,1],[2,.2],[4,.12]],att:.003,mv:.07,len:2.4,bv:.06,dr:'j.......',dv:.35,mel:[76,0,79,0,84,0,79,0,81,0,79,0,76,0,0,0,74,0,76,0,79,0,76,0,74,0,72,0,74,0,0,0,76,0,79,0,84,0,86,0,88,0,86,0,84,0,79,0,81,0,79,0,76,0,74,0,72,0,0,0,0,0,0,0],bass:[48,53,55,48,48,53,55,48]},
 ];
 const hz=m=>440*Math.pow(2,(m-69)/12);
 let mus={on:false,step:0,next:0,id:null,bus:null};
 const note=(f,t,len,type,vol)=>{const a=actx,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.0005,t+len);o.connect(g).connect(mus.bus);o.start(t);o.stop(t+len+.05)};
 const voice=(T,f,t,len)=>{const a=actx,g=a.createGain();if(T.filt){const fl=a.createBiquadFilter();fl.type=T.filt[0];fl.frequency.value=T.filt[1];fl.Q.value=T.filt[2];g.connect(fl).connect(mus.bus)}else g.connect(mus.bus);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(T.mv,t+(T.att||.02));g.gain.exponentialRampToValueAtTime(.0005,t+len);(T.parts||[[1,1]]).forEach(pt=>{const o=a.createOscillator(),pg=a.createGain(),fm=f*pt[0];o.type=T.mt;o.frequency.setValueAtTime(T.slide?fm*.93:fm,t);if(T.slide)o.frequency.linearRampToValueAtTime(fm,t+.07);if(pt[2])o.detune.value=pt[2];if(T.vib){const l=a.createOscillator(),lg=a.createGain();l.frequency.value=5.5;lg.gain.value=T.vib*pt[0];l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+len+.05)}pg.gain.value=pt[1];o.connect(pg).connect(g);o.start(t);o.stop(t+len+.05)})};
 let noiseBuf=null;
-const drum=(k,t,v)=>{const a=actx;if(k==='k'){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(.32*v,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(mus.bus);o.start(t);o.stop(t+.2);return}if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*.3,a.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(k==='S'){const n=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),o=a.createOscillator(),og=a.createGain();n.buffer=noiseBuf;fl.type='bandpass';fl.frequency.value=1500;fl.Q.value=.7;g.gain.setValueAtTime(.26*v,t);g.gain.setValueAtTime(.2*v,t+.17);g.gain.linearRampToValueAtTime(.0001,t+.2);n.connect(fl).connect(g).connect(mus.bus);n.start(t);n.stop(t+.22);o.frequency.value=185;og.gain.setValueAtTime(.12*v,t);og.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(og).connect(mus.bus);o.start(t);o.stop(t+.12);return}const n=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),hat=k==='h';n.buffer=noiseBuf;fl.type=hat?'highpass':'bandpass';fl.frequency.value=hat?7000:1800;g.gain.setValueAtTime((hat?.06:.16)*v,t);g.gain.exponentialRampToValueAtTime(.001,t+(hat?.05:.13));n.connect(fl).connect(g).connect(mus.bus);n.start(t);n.stop(t+.15)};
+const drum=(k,t,v)=>{const a=actx;if(k==='k'){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(.32*v,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(mus.bus);o.start(t);o.stop(t+.2);return}if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*.3,a.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(k==='j'){jingle(a,t,v*1.3,mus.bus);return}if(k==='S'){const n=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),o=a.createOscillator(),og=a.createGain();n.buffer=noiseBuf;fl.type='bandpass';fl.frequency.value=1500;fl.Q.value=.7;g.gain.setValueAtTime(.26*v,t);g.gain.setValueAtTime(.2*v,t+.17);g.gain.linearRampToValueAtTime(.0001,t+.2);n.connect(fl).connect(g).connect(mus.bus);n.start(t);n.stop(t+.22);o.frequency.value=185;og.gain.setValueAtTime(.12*v,t);og.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(og).connect(mus.bus);o.start(t);o.stop(t+.12);return}const n=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),hat=k==='h';n.buffer=noiseBuf;fl.type=hat?'highpass':'bandpass';fl.frequency.value=hat?7000:1800;g.gain.setValueAtTime((hat?.06:.16)*v,t);g.gain.exponentialRampToValueAtTime(.001,t+(hat?.05:.13));n.connect(fl).connect(g).connect(mus.bus);n.start(t);n.stop(t+.15)};
 function musSched(){const a=actx,T=TUNES[P.tune]||TUNES[0],E=60/T.bpm/2,bp=T.bp||'r...f...';while(mus.next<a.currentTime+.4){const i=mus.step%64,m=T.mel[i],t=mus.next;if(m)voice(T,hz(m),t,E*(T.len||1.8));const c=bp[i%8];if(c!=='.'){const r=T.bass[Math.floor(i/8)];note(hz(c==='f'?r+7:c==='o'?r+12:r),t,E*(T.blen||3.5),T.bt||'sine',T.bv||.08)}if(T.dr&&T.dr[i%8]!=='.')drum(T.dr[i%8],t,T.dv||.6);mus.step++;mus.next+=E}}
 function musStart(){if(!P.music||mus.on||document.hidden)return;try{const a=ctx();if(!mus.bus){mus.bus=a.createGain();mus.bus.gain.value=.55;mus.bus.connect(a.destination)}mus.on=true;mus.step=0;mus.next=a.currentTime+.1;mus.id=setInterval(musSched,100);musSched()}catch(e){}}
 function musStop(){mus.on=false;clearInterval(mus.id)}
@@ -320,7 +367,7 @@ function startRound(){
   $('over').hidden=true;
   R={n:0,right:0,pts:0,streak:0,top:0,extra:0,miss:0,res:[],q:null,lock:false,end:P.mode==='timer'?Date.now()+60000:0,done:false};
   renderChips();renderModes();
-  $('flag').textContent=P.mode==='timer'?'Finish: 15 right':'Finish';
+  $('flag').textContent=(xm()?'North Pole':'Finish')+(P.mode==='timer'?': 15 right':'');
   if(P.mode==='timer'){timerId=setInterval(tick,200);tick()}
   nextQ();
 }
@@ -344,7 +391,7 @@ function render(){
   $('q').textContent=q.t;
   $('q').classList.toggle('sm',!!(q.count||q.sm));
   const v=$('vis');
-  if(q.count){let h='',left=q.count;while(left>0){const g=Math.min(5,left);h+='<div class="grp">'+starSvg.repeat(g)+'</div>';left-=g}v.innerHTML=h;v.hidden=false}else{v.innerHTML='';v.hidden=true}
+  if(q.count){let h='',left=q.count;while(left>0){const g=Math.min(5,left);h+='<div class="grp">'+(xm()?glyphs.orn:starSvg).repeat(g)+'</div>';left-=g}v.innerHTML=h;v.hidden=false}else{v.innerHTML='';v.hidden=true}
   $('ch').innerHTML=q.opts.map((o,i)=>'<button data-i="'+i+'" aria-label="Answer '+o+'">'+o+'</button>').join('');
   const fb=$('fb');fb.className='fb';fb.textContent=R.n===0?'Tap the right answer.':'What is it?';
   if(P.mode==='relax')$('prog').innerHTML=progHTML(R.n);
@@ -385,8 +432,9 @@ function render2(){
 function fwSound(t0){if(!P.sound)return;try{const a=ctx(),t=t0||a.currentTime;const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(1900,t+.45);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.52);
 if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*.3,a.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
 for(let k=0;k<4;k++){const s=a.createBufferSource(),f=a.createBiquadFilter(),gg=a.createGain(),tt=t+.55+k*.07;s.buffer=noiseBuf;f.type='bandpass';f.frequency.value=k?2400+k*600:700;f.Q.value=k?3:.8;gg.gain.setValueAtTime(k?.14:.35,tt);gg.gain.exponentialRampToValueAtTime(.001,tt+(k?.12:.3));s.connect(f).connect(gg).connect(a.destination);s.start(tt);s.stop(tt+.32)}}catch(e){}}
-const fwCols=['#ff4d6d','#ffd23f','#3ddc97','#4cc9f0','#b388ff','#ff9f1c','#ffffff'];
+const fwColsC=['#ff4d6d','#ffd23f','#3ddc97','#4cc9f0','#b388ff','#ff9f1c','#ffffff'];
 function fireworks(streak){
+  const fwCols=xm()?fwColsX:fwColsC;
   const sky=document.querySelector('.sky'),b=$('bal').getBoundingClientRect(),s=sky.getBoundingClientRect();
   const ox=b.left-s.left+b.width/2,oy=b.top-s.top+b.height*.08,W=s.width;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -408,7 +456,7 @@ function burst(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const sky=document.querySelector('.sky'),b=$('bal').getBoundingClientRect(),s=sky.getBoundingClientRect();
   const cx=b.left-s.left+b.width/2-11,cy=b.top-s.top+b.height*.35;
-  for(let k=0;k<9;k++){const e=document.createElement('div');e.className='spark';e.innerHTML=starSvg;const ang=k/9*Math.PI*2,r=60+Math.random()*30;e.style.left=cx+'px';e.style.top=cy+'px';e.style.setProperty('--dx',Math.cos(ang)*r+'px');e.style.setProperty('--dy',Math.sin(ang)*r+'px');sky.appendChild(e);setTimeout(()=>e.remove(),850)}
+  for(let k=0;k<9;k++){const e=document.createElement('div');e.className='spark';e.innerHTML=xm()?[glyphs.present,glyphs.flake,glyphs.cane][k%3]:starSvg;const ang=k/9*Math.PI*2,r=60+Math.random()*30;e.style.left=cx+'px';e.style.top=cy+'px';e.style.setProperty('--dx',Math.cos(ang)*r+'px');e.style.setProperty('--dy',Math.sin(ang)*r+'px');sky.appendChild(e);setTimeout(()=>e.remove(),850)}
 }
 function finish(){
   if(R.done)return;R.done=true;clearInterval(timerId);clearTimeout(nextId);
@@ -457,6 +505,58 @@ document.addEventListener('keydown',e=>{
 let ns='';for(let k=0,s=7;k<40;k++){s=s*16807%2147483647;const x=s%400;s=s*16807%2147483647;const y=s%300;ns+='<use href="#sm" x="'+x+'" y="'+y+'" transform="scale(1)"/>'}
 $('nstars').innerHTML=ns;
 
+
+const xm=()=>P.theme==='xmas';
+const glyphs={orn:'<svg viewBox="0 0 24 24"><rect x="9.5" y="1.5" width="5" height="4" rx="1" fill="#d4a017"/><circle cx="12" cy="14" r="9" fill="#e63946"/><path d="M4 13h16" stroke="#ffd23f" stroke-width="2"/><circle cx="9" cy="10" r="2.4" fill="#fff" opacity=".55"/></svg>',
+present:'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="13" rx="1.5" fill="#1f9d55"/><rect x="2" y="7" width="20" height="4" rx="1" fill="#2fbf6c"/><rect x="10.5" y="7" width="3" height="15" fill="#ffd23f"/><path d="M12 7c-3-6-8-3-4 0M12 7c3-6 8-3 4 0" stroke="#ffd23f" stroke-width="2" fill="none"/></svg>',
+flake:'<svg viewBox="0 0 24 24"><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2" /></g><circle cx="12" cy="12" r="2" fill="#bfe7ff"/></svg>',
+cane:'<svg viewBox="0 0 24 24"><path d="M9 22V8a4 4 0 0 1 8 0v1" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M9 22V8a4 4 0 0 1 8 0v1" stroke="#e63946" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="2.6 2.6"/></svg>'};
+const fwColsX=['#e63946','#2ecc71','#ffd23f','#ffffff','#ff7aa2','#7fdbff'];
+const snowBox=document.createElement('div');snowBox.className='snow xm';
+{let h='';for(let k=0;k<34;k++){const sz=2+Math.random()*4.5;h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+sz.toFixed(1)+'px;height:'+sz.toFixed(1)+'px;opacity:'+(.55+Math.random()*.45).toFixed(2)+';--dx:'+Math.round(Math.random()*60-30)+'px;animation-duration:'+(6+Math.random()*8).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s"></i>'}snowBox.innerHTML=h}
+document.querySelector('.sky').appendChild(snowBox);
+const skyH=()=>{const s=document.querySelector('.sky');s.style.setProperty('--skyh',s.clientHeight+'px')};
+addEventListener('resize',skyH);skyH();
+{const gl=$('garland');let h='';const cs=['#ff4d6d','#ffd23f','#3ddc97','#4cc9f0','#ff9f1c'];for(let k=0;k<40;k++){const c=cs[k%5];h+='<i style="left:'+(k*2.5+.6)+'%;background:'+c+';box-shadow:0 0 6px '+c+';animation-delay:-'+((k*.37)%1.3).toFixed(2)+'s"></i>'}gl.innerHTML=h}
+const sfx=fn=>{if(!P.sound)return;try{const a=ctx();if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*.3,a.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}fn(a,a.currentTime)}catch(e){}};
+function jingle(a,t,v,dest){const n=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();n.buffer=noiseBuf;f.type='bandpass';f.frequency.value=7500;f.Q.value=1.4;g.gain.setValueAtTime(.18*v,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);n.connect(f).connect(g).connect(dest);n.start(t,Math.random()*.15);n.stop(t+.14);
+[2637,3951].forEach(fr=>{const o=a.createOscillator(),og=a.createGain();o.frequency.value=fr*(1+Math.random()*.02);og.gain.setValueAtTime(.035*v,t);og.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(og).connect(dest);o.start(t);o.stop(t+.18)})}
+const bells=(dur)=>sfx((a,t)=>{for(let x=0;x<dur;x+=.085)jingle(a,t+x,.5+Math.random()*.5*(x%.34<.1?1.4:1),a.destination)});
+const hoho=()=>sfx((a,t0)=>{for(let i=0;i<3;i++){const t=t0+.5+i*.34,g=a.createGain(),f1=a.createBiquadFilter(),f2=a.createBiquadFilter();f1.type='bandpass';f1.frequency.value=560;f1.Q.value=2.5;f2.type='lowpass';f2.frequency.value=1100;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.32,t+.04);g.gain.setValueAtTime(.3,t+.12);g.gain.exponentialRampToValueAtTime(.001,t+.3);g.connect(f1).connect(f2).connect(a.destination);
+[1,1.006].forEach(m=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(118*m,t);o.frequency.linearRampToValueAtTime(96*m,t+.28);o.connect(g);o.start(t);o.stop(t+.32)});
+const n=a.createBufferSource(),nf=a.createBiquadFilter(),ng=a.createGain();n.buffer=noiseBuf;nf.type='bandpass';nf.frequency.value=1400;ng.gain.setValueAtTime(.05,t-.04);ng.gain.exponentialRampToValueAtTime(.001,t+.05);n.connect(nf).connect(ng).connect(a.destination);n.start(t-.04);n.stop(t+.06)}});
+const thud=()=>sfx((a,t)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t+.26);o.frequency.exponentialRampToValueAtTime(50,t+.45);g.gain.setValueAtTime(.0001,t);g.gain.setValueAtTime(.45,t+.26);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(a.destination);o.start(t+.26);o.stop(t+.52);
+const n=a.createBufferSource(),f=a.createBiquadFilter(),ng=a.createGain();n.buffer=noiseBuf;f.type='lowpass';f.frequency.value=900;ng.gain.setValueAtTime(.0001,t);ng.gain.setValueAtTime(.4,t+.26);ng.gain.exponentialRampToValueAtTime(.001,t+.42);n.connect(f).connect(ng).connect(a.destination);n.start(t+.26);n.stop(t+.45);
+const w=a.createBufferSource(),wf=a.createBiquadFilter(),wg=a.createGain();w.buffer=noiseBuf;wf.type='bandpass';wf.frequency.setValueAtTime(500,t);wf.frequency.exponentialRampToValueAtTime(1800,t+.25);wg.gain.setValueAtTime(.0001,t);wg.gain.exponentialRampToValueAtTime(.05,t+.2);wg.gain.exponentialRampToValueAtTime(.001,t+.26);w.connect(wf).connect(wg).connect(a.destination);w.start(t);w.stop(t+.27)});
+const calm=()=>document.hidden||!xm()||!$('over').hidden||!$('songs').hidden||matchMedia('(prefers-reduced-motion: reduce)').matches;
+function santa(){
+  if(calm())return;
+  const sky=document.querySelector('.sky'),W=sky.clientWidth,H=sky.clientHeight,el=document.createElement('div');
+  el.className='santa'+(Math.random()<.5?' back':'');el.innerHTML='<svg viewBox="0 0 240 80" aria-hidden="true"><g stroke-linecap="round" transform="translate(240 0) scale(-1 1)"><path d="M150 50 L118 44 M118 44 L86 40 M86 40 L54 36" stroke="#d4a017" stroke-width="1.6" fill="none"/><g id="rd1" transform="translate(88 0) scale(-1 1)"><path d="M40 38 l-4 12 M46 38 l3 12 M30 37 l-5 11 M34 38 l2 12" class="leg" stroke="#5b3416" stroke-width="2.6"/><ellipse cx="38" cy="33" rx="13" ry="7" fill="#8a5326"/><path d="M48 31 q6-4 8-12" stroke="#8a5326" stroke-width="5" fill="none"/><ellipse cx="59" cy="18" rx="6" ry="4.2" fill="#8a5326"/><circle cx="64.5" cy="18.5" r="2" fill="#3b1f0b"/><circle cx="58" cy="16" r="1.1" fill="#111"/><path d="M55 14 q-3-7 2-11 M55 10 l-5-2 M57 6 l4-3" stroke="#6b3f17" stroke-width="1.8" fill="none"/><path d="M28 30 q-4-2-5 1" stroke="#f3e2c7" stroke-width="3" fill="none"/></g><use href="#rd1" x="32" y="4"/><use href="#rd1" x="64" y="8"/><path d="M150 40 q2 14 14 16 h40 q10 0 14-14 l4-14 q-8 2-12 10 h-46z" fill="#d7263d"/><path d="M150 40 q2 14 14 16 h40 q10 0 14-14" stroke="#ffd23f" stroke-width="2.5" fill="none"/><path d="M146 66 h66 q10 0 12-8 M160 56 v10 M200 56 v10" stroke="#d4a017" stroke-width="3" fill="none"/><circle cx="200" cy="30" r="11" fill="#7a4b22"/><path d="M196 21 q4-6 8 0" stroke="#5b3416" stroke-width="2" fill="none"/><circle cx="178" cy="34" r="11" fill="#d7263d"/><rect x="167" y="36" width="22" height="4" fill="#fff"/><circle cx="182" cy="20" r="6.5" fill="#f2c08f"/><path d="M176 21 q6 12 13 0 q-2 8-6.5 9 q-5-1-6.5-9z" fill="#fff"/><circle cx="185" cy="18.5" r="1.1" fill="#222"/><path d="M175 17 q4-11 15-7 l6 5 -5 1 q-5-4-15 2z" fill="#d7263d"/><rect x="174.5" y="15" width="15" height="3.6" rx="1.8" fill="#fff"/><circle cx="196" cy="16" r="2.6" fill="#fff"/><path d="M190 32 q8 2 10 8" stroke="#d7263d" stroke-width="4" fill="none"/></g></svg>';
+  el.style.top=Math.round(H*(.06+Math.random()*.32))+'px';el.style.setProperty('--to',(W+20)+'px');el.style.setProperty('--dur',(6.5+Math.random()*3).toFixed(1)+'s');
+  sky.appendChild(el);bells(2.6);setTimeout(()=>{if(el.isConnected)hoho()},1600);
+  el.addEventListener('animationend',e=>{if(e.target===el)el.remove()});setTimeout(()=>el.remove(),12000);
+}
+function snowball(){
+  if(calm())return;
+  const s=document.querySelector('.sky').getBoundingClientRect(),c=document.querySelector('.card').getBoundingClientRect();
+  let x,y,ok=false;for(let k=0;k<12&&!ok;k++){x=s.left+40+Math.random()*Math.max(1,s.width-80);y=s.top+40+Math.random()*Math.max(1,s.height-80);ok=!(x>c.left-90&&x<c.right+90&&y>c.top-80&&y<c.bottom+80)&&y>0&&y<innerHeight}
+  if(!ok)return;
+  const b=document.createElement('div');b.className='sball';b.style.left=x+'px';b.style.top=y+'px';document.body.appendChild(b);thud();
+  setTimeout(()=>{b.remove();const p=document.createElement('div');p.className='splat';p.style.left=x+'px';p.style.top=y+'px';p.innerHTML='<svg viewBox="0 0 170 150" aria-hidden="true"><path d="M86 14c12-6 18 10 28 8s20 2 22 14 14 12 10 24 10 18 0 28-2 20-16 22-12 14-26 10-18 12-30 2-24 0-28-14-16-16-8-28-8-22 4-28 14-4 20-12 10-12 18-6 20-6z" fill="#fff" stroke="#c9daf0" stroke-width="3"/><path d="M60 112 q2 18 8 22 q6-2 4-22z M104 116 q2 12 6 14 q5-2 3-15z" fill="#fff" stroke="#c9daf0" stroke-width="2"/><ellipse cx="84" cy="74" rx="30" ry="24" fill="#eaf2fc"/><ellipse cx="74" cy="62" rx="12" ry="8" fill="#fff"/><circle cx="20" cy="40" r="6" fill="#fff" stroke="#c9daf0" stroke-width="2"/><circle cx="150" cy="28" r="5" fill="#fff" stroke="#c9daf0" stroke-width="2"/><circle cx="158" cy="110" r="7" fill="#fff" stroke="#c9daf0" stroke-width="2"/><circle cx="26" cy="118" r="4" fill="#fff" stroke="#c9daf0" stroke-width="2"/><circle cx="132" cy="140" r="3.5" fill="#fff"/></svg>';p.firstChild.style.transform='rotate('+Math.round(Math.random()*360)+'deg)';document.body.appendChild(p);setTimeout(()=>p.remove(),2500)},280);
+}
+let santaT=null,ballT=null;
+const loopSanta=(d)=>{clearTimeout(santaT);santaT=setTimeout(()=>{santa();loopSanta(18000+Math.random()*22000)},d)};
+const loopBall=(d)=>{clearTimeout(ballT);ballT=setTimeout(()=>{snowball();loopBall(35000+Math.random()*30000)},d)};
+function applyTheme(){
+  const on=xm();document.documentElement.classList.toggle('xmas',on);
+  $('thm').textContent='Theme: '+(on?'Christmas':'Classic');
+  $('flag').textContent=(on?'North Pole':'Finish')+(R&&P.mode==='timer'?': 15 right':'');
+  document.querySelectorAll('.santa').forEach(e=>e.remove());
+  if(on){loopSanta(7000+Math.random()*5000);loopBall(25000+Math.random()*15000)}else{clearTimeout(santaT);clearTimeout(ballT)}
+}
+$('thm').onclick=()=>{P.theme=xm()?'classic':'xmas';save();applyTheme();skyH();if(R&&R.q)render()};
+applyTheme();
 document.addEventListener('touchstart',()=>{},{passive:true});
 const boot=d=>{if(d&&d.v===2&&d.lvl){P.lvl=d.lvl;P.mode=d.mode||P.mode;P.sound=d.sound!==false}if(!(P.lvl>=1&&P.lvl<=LV.length))P.lvl=1;if(P.mode!=='timer')P.mode='relax';startRound();const c=document.querySelector('.chip[aria-pressed=true]');if(c)c.scrollIntoView({block:'nearest',inline:'nearest'})};
 boot({});
@@ -469,7 +569,7 @@ boot({});
 document.addEventListener('dblclick',s,{passive:false});})();
 </script>
 <script>
-(function(){var APP_V='2026-12-10-2',busy=false;
+(function(){var APP_V='2026-12-10-3',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;
 fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=false;
 if(!j||!j.v||j.v===APP_V)return;
