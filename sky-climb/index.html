@@ -550,13 +550,13 @@ function snowball(){
 }
 let santaT=null,ballT=null;
 const loopSanta=(d)=>{clearTimeout(santaT);santaT=setTimeout(()=>{santa();loopSanta(18000+Math.random()*22000)},d)};
-const loopBall=(d)=>{clearTimeout(ballT);ballT=setTimeout(()=>{snowball();loopBall(35000+Math.random()*30000)},d)};
+const loopBall=(d)=>{clearTimeout(ballT);ballT=setTimeout(()=>{snowball();loopBall(9000)},d)};
 function applyTheme(){
   const on=xm();document.documentElement.classList.toggle('xmas',on);
   $('thm').textContent='Theme: '+(on?'Christmas':'Classic');
   $('flag').textContent=(on?'North Pole':'Finish')+(R&&P.mode==='timer'?': 15 right':'');
   document.querySelectorAll('.santa').forEach(e=>e.remove());
-  if(on){loopSanta(7000+Math.random()*5000);loopBall(25000+Math.random()*15000)}else{clearTimeout(santaT);clearTimeout(ballT)}
+  if(on){loopSanta(7000+Math.random()*5000);loopBall(4000)}else{clearTimeout(santaT);clearTimeout(ballT)}
 }
 $('thm').onclick=()=>{P.theme=xm()?'classic':'xmas';save();applyTheme();skyH();if(R&&R.q)render()};
 applyTheme();
