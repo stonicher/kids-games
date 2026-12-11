@@ -691,13 +691,13 @@ async function rescue(){
   $('skip').hidden=false;
   const pr=document.createElement('div');pr.className='bal rkw';pr.style.visibility='hidden';pr.innerHTML='<svg viewBox="0 0 80 160"></svg>';skyEl.appendChild(pr);const F=rel(pr);pr.remove();
   const rw=F.w||Math.max(46,W*.14),rh=rw*2,B=rel(bal);
-  const sh=Math.max(0,Math.min(B.x-4,B.x+B.w+8+rw-(W-6)));
-  const hx=B.x-sh+B.w/2,hy=B.y+B.h*136/170;
+  const sh=Math.max(0,Math.min(B.x-4,B.x+B.w+8+rw-(W-6))),dyB=Math.max(0,Math.min(H*.06-B.y,H-10-B.y-B.h)),bt='translateX(-50%) translate('+(-sh)+'px,'+Math.round(dyB)+'px)';
+  const hx=B.x-sh+B.w/2,hy=B.y+dyB+B.h*136/170;skyEl.classList.add('pan');
   const rx=Math.min(W-rw-4,B.x-sh+B.w+8),ry=hy-rh*62/160;
   const rk=document.createElement('div');rk.className='rk';rk.style.width=rw+'px';rk.innerHTML=ROCKET(false);rk.style.transform=tr(W+20,ry+90,' rotate(-24deg)');skyEl.appendChild(rk);
   whoosh(1.1,300,2400,.22);
   await Promise.all([
-    sh?mv(bal,[{transform:'translateX(-50%)'},{transform:'translateX(-50%) translateX('+(-sh)+'px)'}],700):0,
+    sh||dyB?mv(bal,[{transform:'translateX(-50%)'},{transform:bt}],800):0,
     mv(rk,[{transform:tr(W+20,ry+90,' rotate(-24deg)')},{transform:tr(rx,ry,' rotate(0deg)')}],1100,'cubic-bezier(.2,.8,.3,1)')]);
   if(gone())return done();
   await wait(250);if(gone())return done();
@@ -715,8 +715,8 @@ async function rescue(){
   await wait(400);if(gone())return done();
   await mv(as,[{transform:tr(tx,ty)},{transform:tr(tx,-ah-60)}],900,'ease-in');
   if(gone())return done();
-  skyEl.classList.add('pan');slide(1300,260,1.4,.06);
-  const fall=mv(bal,[{transform:'translateX(-50%) translateX('+(-sh)+'px)'},{transform:'translateX(-50%) translate('+(20-sh)+'px,'+(H+40)+'px) rotate(20deg)'}],1500,'cubic-bezier(.5,0,.9,.6)');
+  slide(1300,260,1.4,.06);
+  const fall=mv(bal,[{transform:bt},{transform:'translateX(-50%) translate('+(20-sh)+'px,'+(H+40)+'px) rotate(20deg)'}],1500,'cubic-bezier(.5,0,.9,.6)');
   await wait(450);if(gone())return done();
   rk.classList.add('go');rumble(2.6);whoosh(2.4,150,900,.18);
   await Promise.all([fall,
