@@ -667,8 +667,9 @@ const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cut=null,parked=null;
 const rel=el=>{const r=el.getBoundingClientRect(),s=skyEl.getBoundingClientRect();return{x:r.left-s.left,y:r.top-s.top,w:r.width,h:r.height}};
 const tr=(x,y,extra)=>'translate('+Math.round(x)+'px,'+Math.round(y)+'px)'+(extra||'');
-const wait=ms=>new Promise(r=>setTimeout(r,cut&&cut.skip?0:ms));
-function mv(el,kf,ms,ease){
+const SLOW=/slow/.test(location.hash)?5:1;const wait=ms=>new Promise(r=>setTimeout(r,cut&&cut.skip?0:ms*SLOW));
+if(/rescue|moon/.test(location.hash))setTimeout(()=>{if(/moon/.test(location.hash)){P.zone='space';applyZone(true)}R.right=goal();R.n=setLen();skyEl.style.setProperty('--alt',1);if(/freeze/.test(location.hash))return;setTimeout(finish,1500)},700);
+function mv(el,kf,ms,ease){ms*=SLOW;
   const c=cut;if(!c||c.skip||!el.animate||still())return Promise.resolve();
   let a;try{a=el.animate(kf,{duration:ms,easing:ease||'ease-in-out',fill:'forwards'})}catch(e){return Promise.resolve()}
   c.an.push(a);return a.finished.then(()=>{},()=>{});
