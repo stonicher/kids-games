@@ -146,9 +146,9 @@ h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:700;line-height:1.05;lett
 @keyframes splat{0%{transform:scale(.6)}8%{transform:scale(1.08)}14%{transform:scale(1)}65%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(22px)}}
 @media(prefers-reduced-motion:reduce){.snow,.santa,.sball,.splat{display:none!important}.garland i,.bulb{animation:none}}
 
-.world{position:absolute;inset:0;transition:transform 1.6s cubic-bezier(.45,0,.25,1)}
+.world{position:absolute;inset:0;transition:transform 1.6s cubic-bezier(.45,0,.25,1);background:linear-gradient(var(--sky1),var(--sky2))}
 .world>svg,.spl>svg{position:absolute;inset:0;width:100%;height:100%}
-.spl{position:absolute;left:0;right:0;top:-100%;height:100%}
+.spl{position:absolute;left:0;right:0;top:-100%;height:100%;background:linear-gradient(#02030c,#0a1238 55%,var(--sky1))}
 .sky.space .world{transform:translateY(100%)}
 .moon{position:absolute;left:50%;width:min(64%,320px);bottom:calc(91% - 18px);transform:translateX(-50%);border-radius:50%;box-shadow:0 0 44px 8px rgba(255,250,220,.3)}
 .moon svg{display:block;width:100%;height:auto}
@@ -164,9 +164,9 @@ h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:700;line-height:1.05;lett
 @keyframes flkgo{from{transform:scale(1.3,1.6)}to{transform:scale(1.5,2.2)}}
 .rk.go .flm{animation-name:flkgo}
 .rk,.astro{position:absolute;left:0;top:0;z-index:3;pointer-events:none;will-change:transform}
-.rk svg,.astro>svg{display:block;width:100%;height:auto}
+.rk svg,.astro>svg{display:block;width:100%;height:auto;position:relative}
+.astro .kid{position:absolute;left:23%;top:50%;width:54%;opacity:0}
 .rope{position:absolute;left:calc(50% - 1.5px);bottom:62%;width:3px;height:2400px;background:repeating-linear-gradient(#f4e3b5 0 5px,#c9a86a 5px 9px);border-radius:2px}
-.kid{position:absolute;left:22%;top:52%;width:56%;opacity:0}
 .skip{position:absolute;right:10px;bottom:10px;z-index:6;border:0;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;padding:8px 18px;min-height:44px;font-weight:600}
 .skip[hidden]{display:none}
 .pan .line,.pan .flag{opacity:0}
@@ -259,7 +259,7 @@ h1{font-size:22px}
 
 <main class="play">
   <section class="sky" aria-label="Balloon ride">
-    <div class="world" id="world"><div class="spl" aria-hidden="true"><svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02030c"/><stop offset=".72" stop-color="#0a1238"/><stop offset="1" style="stop-color:var(--sky1)"/></linearGradient><linearGradient id="cmt" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#7fdbff" stop-opacity="0"/></linearGradient></defs><rect width="400" height="600" fill="url(#spg)"/><g id="sstars" fill="#fff"></g><g transform="translate(250 330) rotate(18)"><path d="M0 -4 L-80 0 L0 4Z" fill="url(#cmt)"/><circle r="4.5" fill="#fff"/></g><g transform="translate(330 420)"><circle r="17" fill="#e76f51"/><circle cx="-6" cy="-5" r="4" fill="#c4553d"/><circle cx="5" cy="6" r="3" fill="#c4553d"/><circle cx="-5" cy="-7" r="5" fill="#fff" opacity=".18"/></g><circle cx="200" cy="545" r="8" fill="#4cc9f0"/><circle cx="197" cy="542" r="3" fill="#fff" opacity=".35"/><g transform="translate(78 488)"><g transform="rotate(-16)"><ellipse rx="60" ry="14" fill="none" stroke="#e9c46a" stroke-width="5" opacity=".85"/></g><circle r="31" fill="#f4a261"/><path d="M-30 -8 Q0 -14 30 -8 M-29 8 Q0 2 29 8" stroke="#e76f51" stroke-width="5" fill="none" opacity=".6"/><circle cx="-10" cy="-12" r="9" fill="#fff" opacity=".18"/><g transform="rotate(-16)"><path d="M-60 0 A60 14 0 0 0 60 0" fill="none" stroke="#e9c46a" stroke-width="5"/><g class="xm"><circle class="bulb" cx="-52" cy="7" r="2.6" fill="#ff4d6d"/><circle class="bulb" cx="-34" cy="12" r="2.6" fill="#ffd23f" style="animation-delay:-.4s"/><circle class="bulb" cx="-12" cy="14" r="2.6" fill="#3ddc97" style="animation-delay:-.8s"/><circle class="bulb" cx="12" cy="14" r="2.6" fill="#4cc9f0" style="animation-delay:-.2s"/><circle class="bulb" cx="34" cy="12" r="2.6" fill="#ff4d6d" style="animation-delay:-.6s"/><circle class="bulb" cx="52" cy="7" r="2.6" fill="#ffd23f" style="animation-delay:-1s"/></g></g></g></svg><div class="moon"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#ece9dc"/><path d="M100 1 A99 99 0 0 1 100 199 A80 99 0 0 0 100 1Z" fill="#d9d5c4" opacity=".6"/><circle cx="66" cy="150" r="17" fill="#d3cfbd"/><circle cx="64" cy="148" r="13" fill="#c7c2ae"/><circle cx="128" cy="172" r="11" fill="#cdc8b5"/><circle cx="150" cy="128" r="8" fill="#cdc8b5"/><circle cx="40" cy="112" r="7" fill="#d3cfbd"/><circle cx="102" cy="186" r="5" fill="#c7c2ae"/><circle cx="96" cy="140" r="4" fill="#d3cfbd"/></svg></div></div>
+    <div class="world" id="world"><div class="spl" aria-hidden="true"><svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02030c"/><stop offset=".72" stop-color="#0a1238"/><stop offset="1" style="stop-color:var(--sky1)"/></linearGradient><linearGradient id="cmt" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#7fdbff" stop-opacity="0"/></linearGradient></defs><g id="sstars" fill="#fff"></g><g transform="translate(250 330) rotate(18)"><path d="M0 -4 L-80 0 L0 4Z" fill="url(#cmt)"/><circle r="4.5" fill="#fff"/></g><g transform="translate(330 420)"><circle r="17" fill="#e76f51"/><circle cx="-6" cy="-5" r="4" fill="#c4553d"/><circle cx="5" cy="6" r="3" fill="#c4553d"/><circle cx="-5" cy="-7" r="5" fill="#fff" opacity=".18"/></g><circle cx="200" cy="545" r="8" fill="#4cc9f0"/><circle cx="197" cy="542" r="3" fill="#fff" opacity=".35"/><g transform="translate(78 488)"><g transform="rotate(-16)"><ellipse rx="60" ry="14" fill="none" stroke="#e9c46a" stroke-width="5" opacity=".85"/></g><circle r="31" fill="#f4a261"/><path d="M-30 -8 Q0 -14 30 -8 M-29 8 Q0 2 29 8" stroke="#e76f51" stroke-width="5" fill="none" opacity=".6"/><circle cx="-10" cy="-12" r="9" fill="#fff" opacity=".18"/><g transform="rotate(-16)"><path d="M-60 0 A60 14 0 0 0 60 0" fill="none" stroke="#e9c46a" stroke-width="5"/><g class="xm"><circle class="bulb" cx="-52" cy="7" r="2.6" fill="#ff4d6d"/><circle class="bulb" cx="-34" cy="12" r="2.6" fill="#ffd23f" style="animation-delay:-.4s"/><circle class="bulb" cx="-12" cy="14" r="2.6" fill="#3ddc97" style="animation-delay:-.8s"/><circle class="bulb" cx="12" cy="14" r="2.6" fill="#4cc9f0" style="animation-delay:-.2s"/><circle class="bulb" cx="34" cy="12" r="2.6" fill="#ff4d6d" style="animation-delay:-.6s"/><circle class="bulb" cx="52" cy="7" r="2.6" fill="#ffd23f" style="animation-delay:-1s"/></g></g></g></svg><div class="moon"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#ece9dc"/><path d="M100 1 A99 99 0 0 1 100 199 A80 99 0 0 0 100 1Z" fill="#d9d5c4" opacity=".6"/><circle cx="66" cy="150" r="17" fill="#d3cfbd"/><circle cx="64" cy="148" r="13" fill="#c7c2ae"/><circle cx="128" cy="172" r="11" fill="#cdc8b5"/><circle cx="150" cy="128" r="8" fill="#cdc8b5"/><circle cx="40" cy="112" r="7" fill="#d3cfbd"/><circle cx="102" cy="186" r="5" fill="#c7c2ae"/><circle cx="96" cy="140" r="4" fill="#d3cfbd"/></svg></div></div>
     <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
         <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
@@ -267,8 +267,7 @@ h1{font-size:22px}
         <g id="tr"><rect x="-3" y="0" width="6" height="18" fill="#7a4a24"/><circle cx="0" cy="-6" r="15" fill="var(--hill2)"/><circle cx="-5" cy="-11" r="7" fill="var(--hill1)" opacity=".7"/></g>
         <path id="sm" d="M0-5L1.5-1.5 5 0 1.5 1.5 0 5-1.5 1.5-5 0-1.5-1.5Z"/>
       </defs>
-      <rect width="400" height="600" fill="url(#sk)"/>
-      <g fill="#fff" style="opacity:var(--starop)" id="nstars"></g>
+            <g fill="#fff" style="opacity:var(--starop)" id="nstars"></g>
       <circle cx="330" cy="120" r="34" fill="var(--sun)"/>
       <circle cx="320" cy="110" r="12" fill="#fff" opacity=".35"/>
       <g fill="var(--cloud)" opacity=".95">
