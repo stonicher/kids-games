@@ -167,7 +167,7 @@ h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:700;line-height:1.05;lett
 .rk svg,.astro>svg{display:block;width:100%;height:auto;position:relative}
 .astro .kid{position:absolute;left:23%;top:50%;width:54%;opacity:0}
 .rope{position:absolute;left:calc(50% - 1.5px);bottom:62%;width:3px;height:2400px;background:repeating-linear-gradient(#f4e3b5 0 5px,#c9a86a 5px 9px);border-radius:2px}
-.skip{position:absolute;right:10px;bottom:10px;z-index:6;border:0;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;padding:8px 18px;min-height:44px;font-weight:600}
+.skip{position:absolute;left:10px;bottom:10px;z-index:6;border:0;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;padding:8px 18px;min-height:44px;font-weight:600}
 .skip[hidden]{display:none}
 .pan .line,.pan .flag{opacity:0}
 .line,.flag{transition:opacity .4s}
@@ -201,6 +201,7 @@ h1{font-size:25px}
 .sky.space .bal,.bal.rkw{width:46px}
 }
 @media(max-width:720px){.dot{width:14px;height:14px}.prog{gap:5px}.dot.ex{width:11px;height:11px}.plab{font-size:13px}}
+@media(max-width:360px){h1{font-size:21px}.stat{min-width:48px;padding:3px 6px}.more{width:46px}}
 @media(max-width:720px) and (max-height:720px){
 .sky{height:24svh;min-height:150px}
 .fb{min-height:44px}
@@ -691,9 +692,11 @@ async function rescue(){
   $('skip').hidden=false;
   const pr=document.createElement('div');pr.className='bal rkw';pr.style.visibility='hidden';pr.innerHTML='<svg viewBox="0 0 80 160"></svg>';skyEl.appendChild(pr);const F=rel(pr);pr.remove();
   const rw=F.w||Math.max(46,W*.14),rh=rw*2,B=rel(bal);
-  const sh=Math.max(0,Math.min(B.x-4,B.x+B.w+8+rw-(W-6))),dyB=Math.max(0,Math.min(H*.06-B.y,H-10-B.y-B.h)),bt='translateX(-50%) translate('+(-sh)+'px,'+Math.round(dyB)+'px)';
+  const aw=Math.max(36,B.w*.5),ah=aw*1.4;
+  const sh=Math.max(0,Math.min(B.x-4,B.x+B.w+aw*.75+rw+8-(W-6))),dyB=Math.max(0,Math.min(H*.06-B.y,H-10-B.y-B.h)),bt='translateX(-50%) translate('+(-sh)+'px,'+Math.round(dyB)+'px)';
   const hx=B.x-sh+B.w/2,hy=B.y+dyB+B.h*136/170;skyEl.classList.add('pan');
-  const rx=Math.min(W-rw-4,B.x-sh+B.w+8),ry=hy-rh*62/160;
+  const ax=B.x-sh+B.w-aw*.25,ay=hy-aw*.844;
+  const rx=Math.min(W-rw-4,ax+aw+2),ry=hy-rh*62/160;
   const rk=document.createElement('div');rk.className='rk';rk.style.width=rw+'px';rk.innerHTML=ROCKET(false);rk.style.transform=tr(W+20,ry+90,' rotate(-24deg)');skyEl.appendChild(rk);
   whoosh(1.1,300,2400,.22);
   await Promise.all([
@@ -701,14 +704,14 @@ async function rescue(){
     mv(rk,[{transform:tr(W+20,ry+90,' rotate(-24deg)')},{transform:tr(rx,ry,' rotate(0deg)')}],1100,'cubic-bezier(.2,.8,.3,1)')]);
   if(gone())return done();
   await wait(250);if(gone())return done();
-  const aw=Math.max(40,B.w*.5),ah=aw*1.4,ax=hx-aw*.5,ay=hy-aw*.877;
   const as=document.createElement('div');as.className='astro';as.style.width=aw+'px';as.innerHTML='<div class="rope"></div>'+'<svg viewBox="0 0 60 84" aria-hidden="true"><rect x="14" y="26" width="32" height="26" rx="6" fill="#b8c2d9"/><path d="M20 50 L18 74 M40 50 L42 74" stroke="#eef1f8" stroke-width="10" stroke-linecap="round"/><rect x="11" y="72" width="14" height="8" rx="3" fill="#5a6782"/><rect x="35" y="72" width="14" height="8" rx="3" fill="#5a6782"/><rect x="17" y="28" width="26" height="28" rx="9" fill="#f4f6fc"/><rect x="24" y="34" width="12" height="8" rx="2" fill="#4cc9f0"/><circle cx="27" cy="38" r="1.4" fill="#e63946"/><circle cx="33" cy="38" r="1.4" fill="#ffd23f"/><path d="M19 33 Q10 44 18 56 M41 33 Q50 44 42 56" stroke="#f4f6fc" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="18" cy="56" r="4.5" fill="#97a3c4"/><circle cx="42" cy="56" r="4.5" fill="#97a3c4"/><rect x="26" y="44" width="8" height="4" rx="1" fill="#c9a86a"/><circle cx="30" cy="16" r="15" fill="#f4f6fc" stroke="#97a3c4" stroke-width="2"/><path d="M19 16 a11 9 0 0 1 22 0 a11 8 0 0 1 -22 0Z" fill="#203a6b"/><path d="M22 13 Q26 9 31 9" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><g class="xm"><path d="M17 9 Q20 -3 32 -3 Q43 -2 47 6 L40 9Z" fill="#d7263d"/><rect x="16" y="6" width="27" height="5" rx="2.5" fill="#fff"/><circle cx="47" cy="6" r="3.4" fill="#fff"/></g></svg><svg class="kid" viewBox="0 0 30 40" aria-hidden="true"><path d="M8 26 L6 38 M22 26 L24 38" stroke="#3b5ba5" stroke-width="5" stroke-linecap="round"/><rect x="7" y="15" width="16" height="14" rx="5" fill="#2a9d55"/><path d="M8 18 L2 12 M22 18 L28 12" stroke="#2a9d55" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="8" r="7.5" fill="#f2c08f"/><path d="M7.5 7 Q15 -2 22.5 7" fill="#5b3a1e"/><g class="xm"><path d="M7 6 Q9 -5 19 -6 Q27 -6 30 1 L24 6Z" fill="#d7263d"/><rect x="6" y="3.5" width="18" height="4" rx="2" fill="#fff"/><circle cx="30" cy="1" r="2.6" fill="#fff"/></g><circle cx="12.5" cy="9" r="1.2" fill="#222"/><circle cx="17.5" cy="9" r="1.2" fill="#222"/><path d="M12 12 Q15 14.5 18 12" stroke="#222" stroke-width="1" fill="none"/></svg>';as.style.transform=tr(ax,-ah-20);skyEl.appendChild(as);
   slide(1500,500,1.2,.05);
   await mv(as,[{transform:tr(ax,-ah-20)},{transform:tr(ax,ay)}],1400,'cubic-bezier(.25,.85,.4,1.06)');
   if(gone())return done();
-  $('rdr').style.opacity=0;as.querySelector('.kid').style.opacity=1;tone([700,1050]);
-  await wait(350);if(gone())return done();
-  const px=rx+rw/2,py=ry+rh*62/160,tx=px-aw*.5,ty=py-aw*.877;
+  const kd=as.querySelector('.kid');kd.style.transform='translateX('+Math.round(hx-(ax+aw*.5))+'px)';kd.style.opacity=1;$('rdr').style.opacity=0;tone([700,1050]);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{kd.style.transition='transform .45s ease-out';kd.style.transform=''}));
+  await wait(600);if(gone())return done();
+  const px=rx+rw/2,py=ry+rh*62/160,tx=px-aw*.5,ty=py-aw*.844;
   await mv(as,[{transform:tr(ax,ay)},{offset:.5,transform:tr((ax+tx)/2,Math.min(ay,ty)-34)},{transform:tr(tx,ty)}],1100);
   if(gone())return done();
   as.querySelector('.kid').style.opacity=0;rk.querySelector('.pk').style.opacity=1;tone([880,1175,1568]);
